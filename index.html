@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02_Wireframes — Sweet Order</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0ede8;
+    padding: 32px;
+    color: #333;
+  }
+
+  /* PAGE HEADER */
+  .page-header {
+    margin-bottom: 28px;
+  }
+  .page-header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 4px;
+  }
+  .page-header p {
+    font-size: 12px;
+    color: #888;
+  }
+
+  /* SCREEN LIST BLOCK */
+  .screen-list-block {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    display: inline-block;
+    min-width: 300px;
+  }
+  .screen-list-block h2 {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 6px;
+  }
+  .screen-list-block .col-wrap {
+    display: flex;
+    gap: 32px;
+  }
+  .screen-list-block ul {
+    list-style: none;
+    padding: 0;
+  }
+  .screen-list-block li {
+    font-size: 11px;
+    color: #666;
+    padding: 2px 0;
+    padding-left: 12px;
+    position: relative;
+  }
+  .screen-list-block li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: #bbb;
+  }
+  .screen-list-block .col-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 5px;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  /* ROWS */
+  .screens-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 40px;
+  }
+
+  /* SCREEN WRAPPER */
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .screen-title {
+    font-size: 10px;
+    color: #666;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+
+  /* ========== MOBILE FRAME ========== */
+  .mobile {
+    width: 180px;
+    background: #fff;
+    border: 2px solid #bbb;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-status {
+    height: 12px;
+    background: #e0e0e0;
+  }
+  .mobile-body {
+    padding: 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* ========== DESKTOP FRAME ========== */
+  .desktop {
+    width: 420px;
+    background: #fff;
+    border: 2px solid #bbb;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .desktop-bar {
+    height: 20px;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .desktop-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ccc;
+  }
+  .desktop-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+
+  /* ========== WIREFRAME ELEMENTS ========== */
+
+  /* Placeholder image */
+  .ph-img {
+    background: #d0d0d0;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+  .ph-img span {
+    font-size: 8px;
+    color: #999;
+  }
+
+  /* Placeholder block (plain grey) */
+  .ph {
+    background: #d8d8d8;
+    border-radius: 3px;
+  }
+
+  /* Text sizes */
+  .wf-h {
+    font-size: 10px;
+    font-weight: 600;
+    color: #333;
+  }
+  .wf-text {
+    font-size: 9px;
+    color: #555;
+    line-height: 1.4;
+  }
+  .wf-label {
+    font-size: 8px;
+    color: #888;
+    line-height: 1.3;
+  }
+
+  /* Button */
+  .wf-btn {
+    background: #fff;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    padding: 3px 6px;
+    font-size: 8px;
+    color: #444;
+    text-align: center;
+    display: inline-block;
+  }
+  .wf-btn-main {
+    background: #b0b0b0;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-size: 9px;
+    color: #fff;
+    text-align: center;
+    width: 100%;
+    display: block;
+  }
+
+  /* Input */
+  .wf-input {
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    height: 16px;
+    width: 100%;
+    background: #f7f7f7;
+    display: block;
+  }
+  .wf-input-tall {
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    height: 26px;
+    width: 100%;
+    background: #f7f7f7;
+    display: block;
+  }
+
+  /* Card */
+  .wf-card {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 5px;
+    background: #fafafa;
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: #eee;
+  }
+
+  /* Tags / categories */
+  .wf-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  /* Row flex */
+  .wf-row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  /* Section heading inside screen */
+  .wf-section {
+    font-size: 9px;
+    font-weight: 600;
+    color: #444;
+    margin-top: 2px;
+  }
+
+  /* Bottom nav */
+  .wf-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 5px 0 2px;
+    border-top: 1px solid #ddd;
+    margin-top: auto;
+  }
+  .wf-nav span {
+    font-size: 7px;
+    color: #888;
+    text-align: center;
+  }
+
+  /* Badge */
+  .badge {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 7px;
+    background: #e0e0e0;
+    color: #555;
+  }
+
+  /* Desktop header */
+  .d-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-bottom: 1px solid #eee;
+    flex-shrink: 0;
+  }
+  .d-logo {
+    font-size: 10px;
+    font-weight: 700;
+    color: #333;
+  }
+  .d-nav {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    align-items: center;
+  }
+  .d-nav span {
+    font-size: 8px;
+    color: #666;
+  }
+
+  /* Desktop footer */
+  .d-footer {
+    border-top: 1px solid #eee;
+    padding: 6px 10px;
+    margin-top: auto;
+  }
+
+  /* Desktop grid */
+  .d-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .d-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .d-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  /* Sidebar layout */
+  .d-sidebar {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .d-side-panel {
+    width: 88px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .d-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Two column layout */
+  .d-two-col {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .d-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* USER FLOW */
+  .user-flow {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .user-flow .badge {
+    font-size: 9px;
+    padding: 3px 8px;
+    background: #ddd;
+    color: #444;
+    border-radius: 3px;
+  }
+  .user-flow .arrow {
+    font-size: 12px;
+    color: #aaa;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h1>02_Wireframes — Sweet Order</h1>
+  <p>Онлайн-кондитерская · Мобильное приложение + Сайт · Wireframe без цветов, фото и иконок</p>
+</div>
+
+<!-- SCREEN LIST BLOCK -->
+<div class="screen-list-block">
+  <h2>Экрандар тізімі / Список экранов</h2>
+  <div class="col-wrap">
+    <div>
+      <div class="col-title">Мобильді қосымша:</div>
+      <ul>
+        <li>Басты экран / Главный экран</li>
+        <li>Каталог тортов и десертов</li>
+        <li>Карточка товара</li>
+        <li>Оформление заказа</li>
+        <li>Профиль / Мои заказы</li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-title">Сайт:</div>
+      <ul>
+        <li>Главная страница</li>
+        <li>Каталог</li>
+        <li>Страница товара</li>
+        <li>Оформление заказа</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MOBILE ===================== -->
+<div class="section-label">Мобильді қосымша — 5 экранов</div>
+<div class="screens-row">
+
+  <!-- M1: Главный экран -->
+  <div class="screen-wrap">
+    <div class="screen-title">01 · Главный экран</div>
+    <div class="mobile">
+      <div class="mobile-status"></div>
+      <div class="mobile-body">
+        <div class="wf-h">🍰 Sweet Order</div>
+        <div class="wf-input"></div>
+        <div class="ph-img" style="height:48px"><span>Баннер / Акция</span></div>
+        <div class="wf-section">Категории</div>
+        <div class="wf-tags">
+          <div class="wf-btn">Торты</div>
+          <div class="wf-btn">Десерты</div>
+          <div class="wf-btn">Капкейки</div>
+          <div class="wf-btn">Наборы</div>
+        </div>
+        <div class="wf-section">Популярные товары</div>
+        <div class="wf-row">
+          <div class="wf-card" style="flex:1">
+            <div class="ph-img" style="height:32px"><span>фото</span></div>
+            <div class="wf-label" style="margin-top:3px">Шоко. торт</div>
+            <div class="wf-label">2 500 тг</div>
+          </div>
+          <div class="wf-card" style="flex:1">
+            <div class="ph-img" style="height:32px"><span>фото</span></div>
+            <div class="wf-label" style="margin-top:3px">Капкейки</div>
+            <div class="wf-label">800 тг</div>
+          </div>
+        </div>
+        <div class="wf-btn-main">Сделать заказ</div>
+        <div class="wf-nav">
+          <span>Главная</span><span>Каталог</span><span>Корзина</span><span>Профиль</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M2: Каталог -->
+  <div class="screen-wrap">
+    <div class="screen-title">02 · Каталог</div>
+    <div class="mobile">
+      <div class="mobile-status"></div>
+      <div class="mobile-body">
+        <div class="wf-h">Каталог</div>
+        <div class="wf-input"></div>
+        <div class="wf-row">
+          <div class="wf-btn" style="flex:1">Фильтр</div>
+          <div class="wf-btn" style="flex:1">Сортировка</div>
+        </div>
+        <div class="wf-card">
+          <div class="ph-img" style="height:30px"><span>фото</span></div>
+          <div class="wf-text" style="margin-top:3px">Шоколадный торт</div>
+          <div class="wf-row" style="justify-content:space-between;margin-top:3px">
+            <div class="wf-label">2 500 тг</div>
+            <div class="wf-btn">Выбрать</div>
+          </div>
+        </div>
+        <div class="wf-card">
+          <div class="ph-img" style="height:30px"><span>фото</span></div>
+          <div class="wf-text" style="margin-top:3px">Десертный набор</div>
+          <div class="wf-row" style="justify-content:space-between;margin-top:3px">
+            <div class="wf-label">1 200 тг</div>
+            <div class="wf-btn">Выбрать</div>
+          </div>
+        </div>
+        <div class="wf-card">
+          <div class="ph-img" style="height:30px"><span>фото</span></div>
+          <div class="wf-text" style="margin-top:3px">Капкейки x6</div>
+          <div class="wf-row" style="justify-content:space-between;margin-top:3px">
+            <div class="wf-label">800 тг</div>
+            <div class="wf-btn">Выбрать</div>
+          </div>
+        </div>
+        <div class="wf-btn-main">Перейти к заказу</div>
+        <div class="wf-nav">
+          <span>Главная</span><span>Каталог</span><span>Корзина</span><span>Профиль</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3: Карточка товара -->
+  <div class="screen-wrap">
+    <div class="screen-title">03 · Карточка товара</div>
+    <div class="mobile">
+      <div class="mobile-status"></div>
+      <div class="mobile-body">
+        <div class="ph-img" style="height:60px"><span>Фото товара</span></div>
+        <div class="wf-h">Шоколадный торт</div>
+        <div class="wf-text">2 500 тг</div>
+        <div class="wf-label">Нежный шоколадный торт с кремом и ягодами. Индивидуальный заказ.</div>
+        <div class="divider"></div>
+        <div class="wf-label">Размер:</div>
+        <div class="wf-tags">
+          <div class="wf-btn">Малый</div>
+          <div class="wf-btn" style="border-width:1.5px;border-color:#777">Средний</div>
+          <div class="wf-btn">Большой</div>
+        </div>
+        <div class="wf-label">Вкус:</div>
+        <div class="wf-tags">
+          <div class="wf-btn">Шоко</div>
+          <div class="wf-btn">Ваниль</div>
+          <div class="wf-btn">Ягода</div>
+        </div>
+        <div class="wf-label">Количество:</div>
+        <div class="wf-row" style="gap:8px">
+          <div class="wf-btn" style="width:20px;text-align:center">−</div>
+          <div class="wf-text">1</div>
+          <div class="wf-btn" style="width:20px;text-align:center">+</div>
+        </div>
+        <div class="wf-label">Комментарий к заказу:</div>
+        <div class="wf-input-tall"></div>
+        <div class="wf-btn-main">Добавить в корзину</div>
+        <div class="wf-nav">
+          <span>Главная</span><span>Каталог</span><span>Корзина</span><span>Профиль</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M4: Оформление заказа -->
+  <div class="screen-wrap">
+    <div class="screen-title">04 · Оформление заказа</div>
+    <div class="mobile">
+      <div class="mobile-status"></div>
+      <div class="mobile-body">
+        <div class="wf-h">Оформление заказа</div>
+        <div class="wf-card">
+          <div class="wf-label">— Шоколадный торт x1 · 2 500 тг</div>
+          <div class="divider" style="margin:3px 0"></div>
+          <div class="wf-text" style="font-weight:600">Итого: 2 500 тг</div>
+        </div>
+        <div class="wf-label">Имя:</div>
+        <div class="wf-input"></div>
+        <div class="wf-label">Телефон:</div>
+        <div class="wf-input"></div>
+        <div class="wf-label">Адрес доставки:</div>
+        <div class="wf-input"></div>
+        <div class="wf-row">
+          <div style="flex:1">
+            <div class="wf-label">Дата:</div>
+            <div class="wf-input"></div>
+          </div>
+          <div style="flex:1">
+            <div class="wf-label">Время:</div>
+            <div class="wf-input"></div>
+          </div>
+        </div>
+        <div class="wf-label">Пожелания:</div>
+        <div class="wf-input-tall"></div>
+        <div class="divider"></div>
+        <div class="wf-label">Доставка: ◉ Доставка &nbsp; ○ Самовывоз</div>
+        <div class="wf-label">Оплата: ◉ Онлайн &nbsp; ○ При получении</div>
+        <div class="wf-btn-main">Подтвердить заказ</div>
+        <div class="wf-nav">
+          <span>Главная</span><span>Каталог</span><span>Корзина</span><span>Профиль</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M5: Профиль / Мои заказы -->
+  <div class="screen-wrap">
+    <div class="screen-title">05 · Профиль / Мои заказы</div>
+    <div class="mobile">
+      <div class="mobile-status"></div>
+      <div class="mobile-body">
+        <div class="wf-h">Профиль</div>
+        <div class="wf-row" style="gap:8px;align-items:center">
+          <div class="ph" style="width:32px;height:32px;border-radius:50%;flex-shrink:0"></div>
+          <div>
+            <div class="wf-text" style="font-weight:600">Айгерим Сатова</div>
+            <div class="wf-label">+7 777 123 45 67</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="wf-section">Мои заказы</div>
+        <div class="wf-card">
+          <div class="wf-text" style="font-weight:600">Заказ №1</div>
+          <div class="wf-label">Шоколадный торт x1 · 2 500 тг</div>
+          <div class="wf-row" style="justify-content:space-between;margin-top:4px">
+            <div class="badge">Доставлен</div>
+            <div class="wf-btn">Детали</div>
+          </div>
+          <div class="wf-btn" style="margin-top:4px;width:100%;text-align:center">Повторить заказ</div>
+        </div>
+        <div class="wf-card">
+          <div class="wf-text" style="font-weight:600">Заказ №2</div>
+          <div class="wf-label">Капкейки x6 · 800 тг</div>
+          <div class="wf-row" style="justify-content:space-between;margin-top:4px">
+            <div class="badge">В пути</div>
+            <div class="wf-btn">Детали</div>
+          </div>
+        </div>
+        <div class="wf-btn-main">Посмотреть все заказы</div>
+        <div class="wf-nav">
+          <span>Главная</span><span>Каталог</span><span>Корзина</span><span>Профиль</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== DESKTOP ===================== -->
+<div class="section-label">Сайт (Desktop 1440px) — 4 страницы</div>
+<div class="screens-row">
+
+  <!-- W1: Главная страница -->
+  <div class="screen-wrap">
+    <div class="screen-title">Web 01 · Главная страница</div>
+    <div class="desktop">
+      <div class="desktop-bar">
+        <div class="desktop-dot"></div><div class="desktop-dot"></div><div class="desktop-dot"></div>
+      </div>
+      <div class="d-header">
+        <div class="d-logo">Sweet Order</div>
+        <div class="d-nav">
+          <span>Главная</span><span>Каталог</span><span>О нас</span><span>Контакты</span>
+          <div class="wf-btn">Корзина</div>
+        </div>
+      </div>
+      <div class="desktop-body">
+        <div class="ph-img" style="height:70px">
+          <div style="text-align:center">
+            <div class="wf-text" style="color:#888">Торты и десерты с доставкой по городу</div>
+            <div class="wf-btn-main" style="width:auto;display:inline-block;margin-top:5px;padding:4px 14px">Заказать сейчас</div>
+          </div>
+        </div>
+        <div class="wf-section">Категории товаров</div>
+        <div class="d-grid-4">
+          <div class="wf-card" style="text-align:center">
+            <div class="ph-img" style="height:20px"><span></span></div>
+            <div class="wf-label" style="margin-top:3px">Торты</div>
+          </div>
+          <div class="wf-card" style="text-align:center">
+            <div class="ph-img" style="height:20px"><span></span></div>
+            <div class="wf-label" style="margin-top:3px">Десерты</div>
+          </div>
+          <div class="wf-card" style="text-align:center">
+            <div class="ph-img" style="height:20px"><span></span></div>
+            <div class="wf-label" style="margin-top:3px">Капкейки</div>
+          </div>
+          <div class="wf-card" style="text-align:center">
+            <div class="ph-img" style="height:20px"><span></span></div>
+            <div class="wf-label" style="margin-top:3px">Наборы</div>
+          </div>
+        </div>
+        <div class="wf-section">Популярные десерты</div>
+        <div class="d-grid-3">
+          <div class="wf-card">
+            <div class="ph-img" style="height:28px"><span>фото</span></div>
+            <div class="wf-label" style="margin-top:3px">Торт шоколадный</div>
+            <div class="wf-label">2 500 тг</div>
+            <div class="wf-btn" style="margin-top:3px;font-size:7px">Выбрать</div>
+          </div>
+          <div class="wf-card">
+            <div class="ph-img" style="height:28px"><span>фото</span></div>
+            <div class="wf-label" style="margin-top:3px">Макаруны</div>
+            <div class="wf-label">600 тг</div>
+            <div class="wf-btn" style="margin-top:3px;font-size:7px">Выбрать</div>
+          </div>
+          <div class="wf-card">
+            <div class="ph-img" style="height:28px"><span>фото</span></div>
+            <div class="wf-label" style="margin-top:3px">Сладкий набор</div>
+            <div class="wf-label">3 500 тг</div>
+            <div class="wf-btn" style="margin-top:3px;font-size:7px">Выбрать</div>
+          </div>
+        </div>
+        <div class="wf-section">Наши преимущества</div>
+        <div class="d-grid-3">
+          <div class="ph" style="height:22px;border-radius:3px"></div>
+          <div class="ph" style="height:22px;border-radius:3px"></div>
+          <div class="ph" style="height:22px;border-radius:3px"></div>
+        </div>
+        <div class="wf-section">Отзывы клиентов</div>
+        <div class="d-grid-2">
+          <div class="wf-card">
+            <div class="wf-label">"Очень вкусно, всем советую!"</div>
+            <div class="wf-label" style="margin-top:2px">— Айгерим</div>
+          </div>
+          <div class="wf-card">
+            <div class="wf-label">"Быстрая доставка, торт шикарный!"</div>
+            <div class="wf-label" style="margin-top:2px">— Данияр</div>
+          </div>
+        </div>
+        <div class="d-footer">
+          <div class="wf-label">© Sweet Order · Контакты · Instagram · WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- W2: Каталог -->
+  <div class="screen-wrap">
+    <div class="screen-title">Web 02 · Каталог</div>
+    <div class="desktop">
+      <div class="desktop-bar">
+        <div class="desktop-dot"></div><div class="desktop-dot"></div><div class="desktop-dot"></div>
+      </div>
+      <div class="d-header">
+        <div class="d-logo">Sweet Order</div>
+        <div class="d-nav">
+          <span>Главная</span><span>Каталог</span><span>О нас</span><span>Контакты</span>
+          <div class="wf-btn">Корзина</div>
+        </div>
+      </div>
+      <div class="desktop-body">
+        <div class="wf-section" style="font-size:12px">Каталог</div>
+        <div class="wf-input" style="margin-bottom:2px"></div>
+        <div class="d-sidebar">
+          <div class="d-side-panel">
+            <div class="wf-label" style="font-weight:600;margin-bottom:2px">Фильтры</div>
+            <div class="wf-label">Категория:</div>
+            <div class="wf-label">☑ Торты</div>
+            <div class="wf-label">☐ Десерты</div>
+            <div class="wf-label">☐ Капкейки</div>
+            <div class="wf-label">☐ Наборы</div>
+            <div class="divider" style="margin:4px 0"></div>
+            <div class="wf-label">Цена от:</div>
+            <div class="wf-input" style="margin-bottom:3px"></div>
+            <div class="wf-label">Цена до:</div>
+            <div class="wf-input" style="margin-bottom:3px"></div>
+            <div class="divider" style="margin:4px 0"></div>
+            <div class="wf-label">Сортировка:</div>
+            <div class="wf-label">◉ По цене</div>
+            <div class="wf-label">○ По популярности</div>
+          </div>
+          <div class="d-main">
+            <div class="d-grid-3">
+              <div class="wf-card">
+                <div class="ph-img" style="height:32px"><span>фото</span></div>
+                <div class="wf-label" style="margin-top:3px">Шоко. торт</div>
+                <div class="wf-label">2 500 тг</div>
+                <div class="wf-btn" style="margin-top:3px;font-size:7px">Подробнее</div>
+              </div>
+              <div class="wf-card">
+                <div class="ph-img" style="height:32px"><span>фото</span></div>
+                <div class="wf-label" style="margin-top:3px">Капкейки x6</div>
+                <div class="wf-label">800 тг</div>
+                <div class="wf-btn" style="margin-top:3px;font-size:7px">Подробнее</div>
+              </div>
+              <div class="wf-card">
+                <div class="ph-img" style="height:32px"><span>фото</span></div>
+                <div class="wf-label" style="margin-top:3px">Набор десертов</div>
+                <div class="wf-label">3 500 тг</div>
+                <div class="wf-btn" style="margin-top:3px;font-size:7px">Подробнее</div>
+              </div>
+              <div class="wf-card">
+                <div class="ph-img" style="height:32px"><span>фото</span></div>
+                <div class="wf-label" style="margin-top:3px">Тирамису</div>
+                <div class="wf-label">1 200 тг</div>
+                <div class="wf-btn" style="margin-top:3px;font-size:7px">Подробнее</div>
+              </div>
+              <div class="wf-card">
+                <div class="ph-img" style="height:32px"><span>фото</span></div>
+                <div class="wf-label" style="margin-top:3px">Эклеры x4</div>
+                <div class="wf-label">700 тг</div>
+                <div class="wf-btn" style="margin-top:3px;font-size:7px">Подробнее</div>
+              </div>
+              <div class="wf-card">
+                <div class="ph-img" style="height:32px"><span>фото</span></div>
+                <div class="wf-label" style="margin-top:3px">Ваниль торт</div>
+                <div class="wf-label">2 200 тг</div>
+                <div class="wf-btn" style="margin-top:3px;font-size:7px">Подробнее</div>
+              </div>
+            </div>
+            <div style="text-align:center">
+              <div class="wf-btn-main" style="display:inline-block;width:auto;padding:5px 20px">Показать ещё</div>
+            </div>
+          </div>
+        </div>
+        <div class="d-footer">
+          <div class="wf-label">© Sweet Order · Контакты · Instagram · WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- W3: Страница товара -->
+  <div class="screen-wrap">
+    <div class="screen-title">Web 03 · Страница товара</div>
+    <div class="desktop">
+      <div class="desktop-bar">
+        <div class="desktop-dot"></div><div class="desktop-dot"></div><div class="desktop-dot"></div>
+      </div>
+      <div class="d-header">
+        <div class="d-logo">Sweet Order</div>
+        <div class="d-nav">
+          <span>Главная</span><span>Каталог</span><span>О нас</span><span>Контакты</span>
+          <div class="wf-btn">Корзина</div>
+        </div>
+      </div>
+      <div class="desktop-body">
+        <div class="d-two-col" style="gap:14px">
+          <div class="d-col" style="flex:1.2">
+            <div class="ph-img" style="height:110px"><span>Большое фото товара</span></div>
+          </div>
+          <div class="d-col" style="flex:1">
+            <div class="wf-h" style="font-size:12px">Шоколадный торт</div>
+            <div class="wf-text" style="font-weight:600">2 500 тг</div>
+            <div class="wf-label">Нежный шоколадный торт с кремом, украшен свежими ягодами. Возможна надпись.</div>
+            <div class="divider"></div>
+            <div class="wf-label">Размер:</div>
+            <div class="wf-tags" style="margin-bottom:4px">
+              <div class="wf-btn">Малый</div>
+              <div class="wf-btn" style="border-color:#777;border-width:1.5px">Средний</div>
+              <div class="wf-btn">Большой</div>
+            </div>
+            <div class="wf-label">Вкус:</div>
+            <div class="wf-tags" style="margin-bottom:4px">
+              <div class="wf-btn">Шоко</div>
+              <div class="wf-btn">Ваниль</div>
+              <div class="wf-btn">Ягода</div>
+            </div>
+            <div class="wf-label">Количество:</div>
+            <div class="wf-row" style="gap:6px;margin-bottom:5px">
+              <div class="wf-btn" style="width:22px;text-align:center">−</div>
+              <div class="wf-text">1</div>
+              <div class="wf-btn" style="width:22px;text-align:center">+</div>
+            </div>
+            <div class="wf-label">Комментарий к заказу:</div>
+            <div class="wf-input-tall" style="margin-bottom:6px"></div>
+            <div class="wf-btn-main">Добавить в корзину</div>
+          </div>
+        </div>
+        <div class="wf-section">Похожие десерты</div>
+        <div class="d-grid-4">
+          <div class="wf-card">
+            <div class="ph-img" style="height:24px"><span>фото</span></div>
+            <div class="wf-label" style="margin-top:3px">Ваниль торт</div>
+          </div>
+          <div class="wf-card">
+            <div class="ph-img" style="height:24px"><span>фото</span></div>
+            <div class="wf-label" style="margin-top:3px">Тирамису</div>
+          </div>
+          <div class="wf-card">
+            <div class="ph-img" style="height:24px"><span>фото</span></div>
+            <div class="wf-label" style="margin-top:3px">Набор десертов</div>
+          </div>
+          <div class="wf-card">
+            <div class="ph-img" style="height:24px"><span>фото</span></div>
+            <div class="wf-label" style="margin-top:3px">Эклеры</div>
+          </div>
+        </div>
+        <div class="d-footer">
+          <div class="wf-label">© Sweet Order · Контакты · Instagram · WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- W4: Оформление заказа -->
+  <div class="screen-wrap">
+    <div class="screen-title">Web 04 · Оформление заказа</div>
+    <div class="desktop">
+      <div class="desktop-bar">
+        <div class="desktop-dot"></div><div class="desktop-dot"></div><div class="desktop-dot"></div>
+      </div>
+      <div class="d-header">
+        <div class="d-logo">Sweet Order</div>
+        <div class="d-nav">
+          <span>Главная</span><span>Каталог</span><span>О нас</span><span>Контакты</span>
+          <div class="wf-btn">Корзина</div>
+        </div>
+      </div>
+      <div class="desktop-body">
+        <div class="wf-section" style="font-size:12px">Оформление заказа</div>
+        <div class="d-two-col" style="gap:14px;align-items:flex-start">
+          <div class="d-col" style="flex:1.3">
+            <div class="wf-label" style="font-weight:600;margin-bottom:2px">Данные доставки</div>
+            <div class="wf-label">Имя:</div>
+            <div class="wf-input" style="margin-bottom:4px"></div>
+            <div class="wf-label">Телефон:</div>
+            <div class="wf-input" style="margin-bottom:4px"></div>
+            <div class="wf-label">Адрес доставки:</div>
+            <div class="wf-input" style="margin-bottom:4px"></div>
+            <div class="d-two-col">
+              <div class="d-col">
+                <div class="wf-label">Дата:</div>
+                <div class="wf-input"></div>
+              </div>
+              <div class="d-col">
+                <div class="wf-label">Время:</div>
+                <div class="wf-input"></div>
+              </div>
+            </div>
+            <div class="wf-label" style="margin-top:4px">Комментарий:</div>
+            <div class="wf-input-tall"></div>
+          </div>
+          <div class="d-col" style="flex:1">
+            <div class="wf-card">
+              <div class="wf-label" style="font-weight:600">Ваш заказ</div>
+              <div class="divider" style="margin:4px 0"></div>
+              <div class="wf-label">— Шоколадный торт x1 · 2 500 тг</div>
+              <div class="wf-label">— Капкейки x6 · 800 тг</div>
+              <div class="divider" style="margin:4px 0"></div>
+              <div class="wf-text" style="font-weight:600">Итого: 3 300 тг</div>
+            </div>
+            <div class="divider" style="margin:6px 0"></div>
+            <div class="wf-label" style="font-weight:600">Доставка:</div>
+            <div class="wf-label">◉ Доставка &nbsp; ○ Самовывоз</div>
+            <div class="wf-label" style="font-weight:600;margin-top:5px">Оплата:</div>
+            <div class="wf-label">◉ Онлайн оплата &nbsp; ○ При получении</div>
+            <div class="wf-btn-main" style="margin-top:10px">Оформить заказ</div>
+          </div>
+        </div>
+        <div class="d-footer">
+          <div class="wf-label">© Sweet Order · Контакты · Instagram · WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- USER FLOW -->
+<div class="section-label">User Flow — путь пользователя</div>
+<div class="user-flow">
+  <div class="badge">Главный экран</div>
+  <span class="arrow">→</span>
+  <div class="badge">Каталог</div>
+  <span class="arrow">→</span>
+  <div class="badge">Карточка товара</div>
+  <span class="arrow">→</span>
+  <div class="badge">Добавить в корзину</div>
+  <span class="arrow">→</span>
+  <div class="badge">Оформление заказа</div>
+  <span class="arrow">→</span>
+  <div class="badge">Профиль / История заказов</div>
+</div>
+
+</body>
+</html>
